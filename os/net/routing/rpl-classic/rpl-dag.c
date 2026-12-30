@@ -973,6 +973,12 @@ rpl_remove_parent(rpl_parent_t *parent)
   LOG_INFO_6ADDR(rpl_parent_get_ipaddr(parent));
   LOG_INFO_("\n");
 
+#if RPL_WITH_PROBING
+  if(parent->dag->instance->urgent_probing_target == parent) {
+    parent->dag->instance->urgent_probing_target = NULL;
+  }
+#endif /* RPL_WITH_PROBING */
+
   rpl_nullify_parent(parent);
 
   nbr_table_remove(rpl_parents, parent);
